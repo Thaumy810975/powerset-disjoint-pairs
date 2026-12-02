@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Disjoint pairs in partitions of the nonempty powerset},
+  pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Disjoint pairs in partitions of the nonempty powerset}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a partition of the nonempty subsets of an $n$-point set into
+exactly $n$ blocks, suppose each point occurs in the members of
+at most $m$ blocks. We prove that the minimum number of unordered
+disjoint pairs in a common block is one when $m=n-1$ and $n\ge3$,
+confirming a conjecture of Wiesner. We also compute the minimum
+for $m=2$ at every $n\ge3$.
+\end{abstract}
+
+\section{Problem and results}
+
+Write $[n]=\{1,\ldots,n\}$ with $n\ge1$. Partition
+$2^{[n]}\setminus\{\varnothing\}$ into exactly $n$ nonempty blocks,
+and call the index of the block of $S$ its color. A point sees
+a color if some set of that color contains the point. Under the
+condition that each point sees at most $m$ colors, let $F(n,m)$
+be the minimum number of unordered pairs of disjoint nonempty sets
+assigned the same color, when an admissible partition exists.
+Wiesner asked for bounds on $F(n,m)$ and proposed $F(n,n-1)=1$
+in MathOverflow question 455610~\cite{wiesner}.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$,
+\[
+ F(n,n-1)=1,\qquad
+ F(n,2)=\frac{3^n-2^{n+1}+1}{2}
+         -(2n+1)2^{n-2}+\binom n2+2n.
+\]
+\end{theorem}
+
+For every $n\ge1$, coloring a set by its largest point gives
+$F(n,n)=0$, since sets of the same color contain that point.
+For $n\ge2$, the block containing $[n]$ is seen by every point.
+If $m=1$, all other blocks have empty support, contrary to the
+requirement that all $n$ blocks be nonempty. In particular,
+the conjecture at $m=n-1$ has a feasible domain starting at $n=3$.
+The two-color-per-point construction below is admissible for
+all $2\le m\le n$ when $n\ge3$.
+
+\section{At most \texorpdfstring{$n-1$}{n-1} colors per point}
+
+If two singletons have the same color, they already form the
+required pair. Otherwise label each color by the point of its
+unique singleton. For each $x$, choose a color $h(x)$ that $x$
+does not see. This is possible because $m=n-1$, and $h(x)\ne x$
+because of the singleton $\{x\}$. Following $h$ from any point
+must repeat a point on the finite ground set. Let $C$ be the set
+of vertices of the resulting directed cycle. Every color indexed
+by a point of $C$ is absent at its predecessor in $C$. Since every
+point of $C$ sees the color of the set $C$, its color $y$ lies
+outside $C$. The set $C$ and the singleton $\{y\}$ form a pair
+in the same block. This proves the lower bound.
+
+For equality, use the largest-point coloring except assign
+$\{1,2\}$ color $3$. The colors $1$ and $2$ now contain just
+their own singleton, and every point sees at most one of these
+two colors. Hence it sees at most $n-1$ colors in total.
+In color $3$, every set besides $\{1,2\}$ contains $3$.
+Of those sets only $\{3\}$ is disjoint from $\{1,2\}$, since
+each is a subset of $\{1,2,3\}$. Every color $i\ge4$ continues
+to have all members containing $i$. Thus the only pair is
+$\{\{1,2\},\{3\}\}$.
+
+\section{At most two colors per point}
+
+Call the block of $[n]$ the full block. The support of a block
+is the union of its sets. The other $n-1$ supports are nonempty
+and pairwise disjoint: a point in two of them would see those
+two colors and the full block's color. Their sizes sum to at
+most $n$. Thus either all $n-1$ supports are singletons
+or one has size two and the others are singletons. A block
+of singleton support must consist of the corresponding
+singleton.
+
+In the second case, write $\{a,b\}$ for the two-point support
+and $J$ for its block. We may move any of $\{a\}$, $\{b\}$,
+$\{a,b\}$ that are in the full block to $J$. Each move preserves
+the support and keeps every block nonempty, as the full block
+retains $[n]$ for $n\ge3$. Transferring $\{a,b\}$ cannot create
+a pair in $J$, since all its members are nonempty subsets of
+$\{a,b\}$. Transferring $\{a\}$ can create at most one pair
+in $J$, with $\{b\}$. It removes at least one pair from the full
+block, with $\{b,z\}$ for any $z\notin\{a,b\}$. Indeed,
+$\{b,z\}$ is contained in none of the other supports, so must
+be in the full block. For $\{b\}$ the same bounds follow by
+swapping $a$ and $b$, using $\{a,z\}$ as the lost partner.
+The number of pairs therefore never increases. For these
+supports a minimum is attained when $J$ contains all three
+nonempty subsets of $\{a,b\}$.
+
+To compare the two support patterns, let
+\[
+ D_n=\frac{3^n-2^{n+1}+1}{2}.
+\]
+This counts all unordered disjoint pairs of nonempty subsets of
+$[n]$. Each point in an ordered disjoint pair has three options,
+and excluding each empty side by inclusion--exclusion leaves
+$3^n-2\cdot2^n+1$ ordered pairs. Dividing by two gives $D_n$.
+In the graph of these pairs, a set of size $k$ has degree
+$2^{n-k}-1$ because its partners are the nonempty subsets of its
+complement. If certain members are removed from the full block,
+subtract the sum of their degrees from $D_n$ and add back the
+number of pairs between two removed members, which were
+subtracted twice.
+
+When the $n-1$ other supports are singletons, the full block
+retains all sets except the corresponding $n-1$ singletons.
+The other blocks contribute no pairs. The count is
+\[
+ A_n=D_n-(n-1)(2^{n-1}-1)+\binom{n-1}{2}.
+\]
+When the two-point block is filled out as above, the full block
+omits all $n$ singletons and $\{a,b\}$. The pairs between two
+omitted sets number $\binom n2+(n-2)$, and $J$ contributes one
+pair. The count is
+\[
+ B_n=D_n-n(2^{n-1}-1)-(2^{n-2}-1)+\binom n2+(n-2)+1
+     =D_n-(2n+1)2^{n-2}+\binom n2+2n.
+\]
+Both are feasible partitions, because each point lies in the
+full support and at most one other support. Subtraction gives
+$A_n-B_n=3\cdot2^{n-2}-2n$. This is zero at $n=3$ and increases
+by $3\cdot2^{n-2}-2>0$ from $n$ to $n+1$ for $n\ge3$.
+Thus $F(n,2)=B_n$, completing the proof of Theorem~\ref{thm:main}.
+
+\section{An upper bound for intermediate caps}
+
+\begin{proposition}
+For $n\ge3$ and $2\le m<n$,
+\[
+ 1\le F(n,m)\le F(n-m+2,2).
+\]
+\end{proposition}
+
+\begin{proof}
+The lower bound holds because all partitions admissible at $m$
+are admissible at $n-1$. To increase the ground set by one,
+keep the old blocks and add a block of all sets containing
+the new point. An old point sees exactly one extra color,
+whereas the new point sees only the new color. The new block
+contributes zero pairs, since all its sets contain the new
+point. Therefore $F(N+1,M+1)\le F(N,M)$ whenever the latter
+is defined. Starting at $(N,M)=(n-m+2,2)$ and repeating
+$m-2$ times proves the claim.
+\end{proof}
+
+\section{Verification and acknowledgments}
+
+The repository's Python program reconstructs both equality
+examples for $3\le n\le11$. It checks the coverage, the $n$
+nonempty blocks, the membership cap, and the number of disjoint
+pairs. A separate search routine enumerates partitions by order
+of the first appearance of their blocks and excludes a smaller
+answer at $(n,m)=(3,2),(4,2),(4,3)$. It prunes branches once
+the cap or target is exceeded, using monotonicity under
+adding sets to blocks. The proofs above give the minima for
+all $n\ge3$ in the two stated regimes.
+
+Zhang Weizhi directed the investigation. OpenAI Codex developed the
+proofs, wrote and ran the verifier, and drafted the materials.
+The argument and code are supplied for independent review.
+No independent human review has been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner}
+F.~Wiesner, \emph{Lower bound for couples of disjoint sets in some
+partitions of the power set}, MathOverflow question 455610, 2023.
+\href{https://mathoverflow.net/questions/455610/lower-bound-for-couples-of-disjoint-sets-in-some-partitions-of-the-power-set}{Original question}.
+\end{thebibliography}
+\end{document}
